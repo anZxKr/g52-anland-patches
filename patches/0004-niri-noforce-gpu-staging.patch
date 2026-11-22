@@ -1,0 +1,26 @@
+diff --git a/producers/niri/anland_backend/mod.rs b/producers/niri/anland_backend/mod.rs
+--- a/producers/niri/anland_backend/mod.rs
++++ b/producers/niri/anland_backend/mod.rs
+@@ -1228,15 +1228,13 @@
+             .borrow()
+             .debug
+             .wait_for_frame_completion_before_queueing;
+-        let fence = if gpu_staging && (!drew || !force_sync) {
+-            let fence = if drew { sync.export() } else { release.as_ref().and_then(|f| f.export().ok()) };
+-            if (drew || release.is_some()) && fence.is_none() {
+-                warn!("anland: GPU staging fence export failed; retiring slot");
+-                self.client.drop_session();
+-                self.on_session_lost(niri);
+-                return RenderResult::Skipped;
+-            }
+-            fence
++        let fence = if gpu_staging {
++            /* G52/kbase JM cannot export a real cross-process SYNC_FD. The ICD
++             * workaround hands back a reused/stale Android sync_file, which the
++             * consumer may reject. It explicitly handles fd == -1, so always
++             * submit without a fence instead of sending a bogus one. */
++            warn!("anland: GPU staging submit WITHOUT fence (noforce build)");
++            None
+         } else if !force_sync && sync.is_exportable() {
+             sync.export()
+         } else {
