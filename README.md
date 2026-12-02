@@ -26,12 +26,12 @@ The armv7 ABI build tweaks for the Anland APK are device-specific and intentiona
 | Layer | Evidence |
 | --- | --- |
 | PanVK | [panvk-g52-vgem-worker-20261124](https://github.com/anZxKr/panvk-kbase-android/releases/tag/panvk-g52-vgem-worker-20261124), target `e801cb5d19c021f6e36d3e2d26eb9055602af982`, asset SHA256 `f95105aa7d4801913d25abfc40b3a490faabb30fff2a88224562fdcc7a72537b` |
-| KWin | [fedora-builder run 45646625561](https://github.com/anZxKr/fedora-builder/actions/runs/45646625561), commit `1a97854`, launcher marker `KWIN_LAUNCHER=v8` |
+| KWin | [anland-backends-builder run 45646625561](https://github.com/anZxKr/anland-backends-builder/actions/runs/45646625561), commit `1a97854`, launcher marker `KWIN_LAUNCHER=v8` |
 | KWin GL path | `renderer="zink Vulkan 1.3(Mali-G52 MC1 (MESA_PANVK))"`, `checkSupported=true` |
 | niri / Hyprland / Denial | Recorded hardware paths in the local G52 status notes; still WM-only |
 | Not confirmed here | Mango, Gamescope, GNOME |
 
-KWin presentation requires `PANVK_KBASE_JM_VGEM_FENCE=1`. The driver gate is default off; the launcher must set it. KWin build details and patch chronology are in [fedora-builder/patches/README-KWIN-PATCHES.md](https://github.com/anZxKr/fedora-builder/blob/master/patches/README-KWIN-PATCHES.md).
+KWin presentation requires `PANVK_KBASE_JM_VGEM_FENCE=1`. The driver gate is default off; the launcher must set it. KWin build details and patch chronology are in [anland-backends-builder/patches/kwin/README-KWIN-PATCHES.md](https://github.com/anZxKr/anland-backends-builder/blob/master/patches/kwin/README-KWIN-PATCHES.md).
 
 ## Apply order
 
@@ -98,7 +98,7 @@ The recurring warning `GPU staging submit WITHOUT fence (noforce build)` is expe
 
 ### 5. KWin/Plasma
 
-Build KWin only from [fedora-builder](https://github.com/anZxKr/fedora-builder) with Fedora 44 packages. Do not mix Fedora 45 Plasma packages. The validated build is `45646625561` at commit `1a97854`. Keep debuginfo and ccache enabled.
+Build KWin only from [anland-backends-builder](https://github.com/anZxKr/anland-backends-builder) with Fedora 44 packages. Do not mix Fedora 45 Plasma packages. The validated build is `45646625561` at commit `1a97854`. Keep debuginfo and ccache enabled.
 
 Use launcher marker `KWIN_LAUNCHER=v8`, set `PANVK_KBASE_JM_VGEM_FENCE=1`, and keep one frame in flight with `ANLAND_SCENE_INFLIGHT_MAX=1`. Full Plasma evaluation is still separate from the KWin hardware-compositing result.
 
@@ -110,5 +110,5 @@ Use launcher marker `KWIN_LAUNCHER=v8`, set `PANVK_KBASE_JM_VGEM_FENCE=1`, and k
 - [NEURAX-FX/anland](https://github.com/NEURAX-FX/anland) - Anland producer/consumer stack and the niri backend.
 - [niri-wm/niri](https://github.com/niri-wm/niri), [Smithay](https://github.com/Smithay/smithay), [xwayland-satellite](https://github.com/Supreeeme/xwayland-satellite) - compositor components.
 - [ravindu644/Droidspaces-OSS](https://github.com/ravindu644/Droidspaces-OSS) - container runtime on Android.
-- [anZxKr/fedora-builder](https://github.com/anZxKr/fedora-builder) - Fedora 44/45 WM builds and the KWin patch chronology.
+- [anZxKr/anland-backends-builder](https://github.com/anZxKr/anland-backends-builder) - Fedora 44/45 WM builds and the KWin patch chronology.
 - [LukeValen/panvk-mali-g52](https://github.com/LukeValen/panvk-mali-g52) - JM/Bifrost reference.
